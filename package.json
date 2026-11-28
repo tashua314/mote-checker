@@ -86,6 +86,7 @@
     "**/editorconfig/minimatch": "9.0.9",
     "**/postcss-url/minimatch": "3.1.5",
     "**/external-editor/tmp": "0.2.7",
-    "**/defu": "6.1.7"
+    "**/defu": "6.1.7",
+    "**/@nuxtjs/proxy/http-proxy-middleware": "2.0.11"
   }
 }
