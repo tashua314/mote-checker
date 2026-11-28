@@ -82,6 +82,9 @@
     "**/node-forge": "1.4.1",
     "**/picomatch": "2.3.2",
     "**/source-map-js": "1.2.4",
-    "**/tar": "7.5.22"
+    "**/tar": "7.5.22",
+    "**/editorconfig/minimatch": "9.0.9",
+    "**/postcss-url/minimatch": "3.1.5",
+    "**/external-editor/tmp": "0.2.6"
   }
 }
