@@ -61,6 +61,7 @@
     "@babel/preset-env": "7.23.5"
   },
   "resolutions": {
+    "**/axios": "0.32.0",
     "**/cipher-base": "1.0.5",
     "**/elliptic": "6.6.1",
     "**/form-data": "4.0.4",
