@@ -85,6 +85,7 @@
     "**/tar": "7.5.22",
     "**/editorconfig/minimatch": "9.0.9",
     "**/postcss-url/minimatch": "3.1.5",
-    "**/external-editor/tmp": "0.2.7"
+    "**/external-editor/tmp": "0.2.7",
+    "**/defu": "6.1.7"
   }
 }
