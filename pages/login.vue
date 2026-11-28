@@ -1,24 +1,9 @@
 <template>
   <div>
     <h1>Login</h1>
-    <button @click="login">Login with Google</button>
-    <button @click="loginWithGoogle">Login with Google2</button>
+    <p v-if="$route.query.error === 'google'" role="alert">
+      Googleログインを完了できませんでした。もう一度お試しください。
+    </p>
+    <v-btn href="/api/google-login">Login with Google</v-btn>
   </div>
 </template>
-
-<script>
-export default {
-  methods: {
-    async loginWithGoogle() {
-      try {
-        await this.$auth.loginWith('google')
-      } catch (error) {
-        console.error('Error logging in with Google:', error)
-      }
-    },
-    login() {
-      this.$auth.loginWith('google')
-    },
-  },
-}
-</script>

@@ -1,59 +1,36 @@
 <template>
-  <v-app dark>
-    <v-app-bar :clipped-left="clipped" fixed app>
+  <v-app>
+    <v-app-bar>
       <v-toolbar-title>
-        <nuxt-link to="/" style="color: black; text-decoration: none">{{
-          title
-        }}</nuxt-link>
+        <NuxtLink to="/" style="color: black; text-decoration: none">
+          Mote-Checker
+        </NuxtLink>
       </v-toolbar-title>
       <v-spacer />
-      <v-btn icon href="https://twitter.com/tashua314" target="_blank">
+      <v-btn
+        icon
+        href="https://twitter.com/tashua314"
+        target="_blank"
+        rel="noopener"
+      >
         <v-icon>mdi-twitter</v-icon>
       </v-btn>
     </v-app-bar>
     <v-main>
       <v-container>
-        <Nuxt />
+        <slot />
       </v-container>
     </v-main>
-    <v-footer :absolute="!fixed" app>
-      <v-layout justify-center>
+    <v-footer>
+      <div class="d-flex w-100 justify-center">
         <span
           >恋愛研究会 TechGuide LLC.&copy; {{ new Date().getFullYear() }}</span
         >
-      </v-layout>
+      </div>
     </v-footer>
   </v-app>
 </template>
 
-<script>
-export default {
-  name: 'DefaultLayout',
-  data() {
-    return {
-      clipped: false,
-      drawer: false,
-      fixed: false,
-      items: [
-        {
-          icon: 'mdi-apps',
-          title: 'Welcome',
-          to: '/',
-        },
-        {
-          icon: 'mdi-chart-bubble',
-          title: 'Inspire',
-          to: '/inspire',
-        },
-      ],
-      miniVariant: false,
-      right: true,
-      rightDrawer: false,
-      title: 'Mote-Checker',
-    }
-  },
-}
-</script>
 <style>
 body {
   background: linear-gradient(135deg, #f5f7fa 0%, #f36ae5 100%);

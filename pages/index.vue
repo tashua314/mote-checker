@@ -2,47 +2,45 @@
   <v-container class="background-image custom-padding-bottom" pt-10>
     <v-row>
       <v-col cols="12">
-        <v-layout align-center justify-center>
-          <h1 class="display-2 font-weight-bold mb-3">Mote-Checker</h1>
-        </v-layout>
-        <v-layout align-center justify-center mb-10>
-          <p class="subtitle-1">あなたのモテレベルをチェックしてみましょう！</p>
-        </v-layout>
+        <div class="d-flex align-center justify-center">
+          <h1 class="text-h3 font-weight-bold mb-3">Mote-Checker</h1>
+        </div>
+        <div class="d-flex align-center justify-center mb-10">
+          <p class="text-subtitle-1">
+            あなたのモテレベルをチェックしてみましょう！
+          </p>
+        </div>
         <v-spacer size="3"></v-spacer>
-        <v-layout align-center justify-center>
+        <div class="d-flex align-center justify-center">
           <v-text-field v-model="checkee" label="お名前"></v-text-field>
-        </v-layout>
-        <v-layout align-center justify-center>
+        </div>
+        <div class="d-flex align-center justify-center">
           <nuxt-link :to="{ path: '/survey', query: { checker, checkee } }">
-            <v-btn color="primary" large dark rounded height="80">
+            <v-btn color="primary" size="large" rounded="pill" height="80">
               モテチェッカーを始める
             </v-btn>
           </nuxt-link>
-        </v-layout>
+        </div>
       </v-col>
     </v-row>
   </v-container>
 </template>
 
 <script lang="ts">
-import { defineComponent } from '@nuxtjs/composition-api'
+import { defineComponent } from 'vue'
 
 export default defineComponent({
+  setup() {
+    useHead({
+      title: 'Mote-Checker',
+      meta: [{ name: 'description', content: 'Mote-Checker' }],
+    })
+  },
   data() {
     return {
       checker: '', // チェックする人
       checkee: '', // チェックされる人
     }
-  },
-  head: {
-    title: 'Mote-Checker',
-    meta: [
-      {
-        hid: 'description',
-        name: 'description',
-        content: 'Mote-Checker',
-      },
-    ],
   },
   methods: {},
 })

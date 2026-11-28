@@ -1,5 +1,6 @@
 <template>
   <v-container>
+    <v-snackbar v-model="showCopyNotice">{{ copyNotice }}</v-snackbar>
     <v-row>
       <v-col cols="12">
         <h1>この度はご覧いただきありがとうございます❣</h1>
@@ -18,7 +19,11 @@
           >
           <v-card-text> </v-card-text>
           <v-card-actions class="d-flex justify-center">
-            <v-btn color="primary" :href="present1URL" target="_blank" large
+            <v-btn
+              color="primary"
+              :href="present1URL"
+              target="_blank"
+              size="large"
               >詳細はこちら</v-btn
             >
           </v-card-actions>
@@ -86,7 +91,9 @@
                 <nuxt-link
                   :to="{ path: '/survey', query: { checker, checkee } }"
                 >
-                  <v-btn color="primary" large> モテチェッカーを始める </v-btn>
+                  <v-btn color="primary" size="large">
+                    モテチェッカーを始める
+                  </v-btn>
                 </nuxt-link>
               </v-card-actions>
               <v-card-text> もしくは </v-card-text>
@@ -158,49 +165,47 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from '@nuxtjs/composition-api'
+import { defineComponent } from 'vue'
+import present1Image from '../assets/event.jpg'
+import profileImage from '../assets/profile.jpg'
 
 export default defineComponent({
+  setup() {
+    useHead({
+      title: 'メタバースEXPO出展記念プレゼント',
+      meta: [
+        { name: 'description', content: 'メタバースEXPO出展記念プレゼント' },
+      ],
+    })
+  },
   data() {
     return {
-      present1Image: require('~/assets/event.jpg'), // プレゼント１の画像へのパス
+      showCopyNotice: false,
+      copyNotice: '',
+      present1Image, // プレゼント１の画像へのパス
       present1URL: 'https://bit.ly/3BGz7tn', // プレゼント１の詳細ページへのURL
-      profileImage: require('~/assets/profile.jpg'), // プロフィール画像へのパス
+      profileImage, // プロフィール画像へのパス
       checker: '', // チェックする人
       checkee: '', // チェックされる人
     }
   },
-  head: {
-    title: 'メタバースEXPO出展記念プレゼント',
-    meta: [
-      {
-        hid: 'description',
-        name: 'description',
-        content: 'メタバースEXPO出展記念プレゼント',
-      },
-    ],
-  },
   methods: {
     // surveyページのシェア（コピー）ボタンを押したときの処理
-    copySurveyURL() {
-      const link = `${location.origin}/survey?checker=${this.checker}&checkee=${this.checkee}`
+    async copySurveyURL() {
+      const query = new URLSearchParams({
+        checker: this.checker,
+        checkee: this.checkee,
+      })
+      const link = `${location.origin}/survey?${query}`
       const message = `${this.checker}さん、こんにちは！\n以下のリンクからモテチェッカーにアクセスして、${this.checkee}さんのモテレベルをチェックしてみてください😊\n${link}`
-      navigator.clipboard.writeText(message).then(
-        () => {
-          // 成功した場合の処理
-          this.$toasted.success(
-            'リンクをコピーしました！<br>' +
-              this.checker +
-              'さんにシェアしてみましょう😊'
-          )
-        },
-        () => {
-          // 失敗した場合の処理
-          this.$toasted.error(
-            'リンクのコピーに失敗しました。<br>「モテチェッカーを始める」ボタンを押して、URLをコピーしてください。'
-          )
-        }
-      )
+      try {
+        await navigator.clipboard.writeText(message)
+        this.copyNotice = `リンクをコピーしました！${this.checker}さんにシェアしてみましょう😊`
+      } catch {
+        this.copyNotice =
+          'リンクのコピーに失敗しました。「モテチェッカーを始める」ボタンを押して、URLをコピーしてください。'
+      }
+      this.showCopyNotice = true
     },
   },
 })

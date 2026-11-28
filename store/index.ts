@@ -1,5 +1,5 @@
-import { GetterTree, MutationTree, ActionTree } from 'vuex'
-import { Category } from '../types/survey'
+import type { GetterTree, MutationTree, ActionTree } from 'vuex'
+import type { Category } from '../types/survey'
 
 interface RootState {
   categories: Category[]

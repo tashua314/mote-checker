@@ -2,13 +2,13 @@
   <v-container>
     <!--<canvas ref="canvas"></canvas>-->
     <Radar
-      :chart-options="chartOptions"
-      :chart-data="chartData"
-      :chart-id="chartId"
+      :options="chartOptions"
+      :data="chartData"
+      :id="chartId"
       :dataset-id-key="datasetIdKey"
       :plugins="plugins"
-      :css-classes="cssClasses"
-      :styles="styles"
+      :class="cssClasses"
+      :style="styles"
       :width="width"
       :height="height"
     />
@@ -16,10 +16,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from '@nuxtjs/composition-api'
-import { Radar } from 'vue-chartjs/legacy'
+import { defineComponent } from 'vue'
+import { Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
+  Filler,
   Title,
   Tooltip,
   Legend,
@@ -29,6 +30,7 @@ import {
 } from 'chart.js'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 ChartJS.register(
+  Filler,
   Title,
   Tooltip,
   Legend,
@@ -129,17 +131,6 @@ export default defineComponent({
         maintainAspectRatio: false,
       },
     }
-  },
-  watch: {
-    chartData: function () {
-      // if (chartInstance) {
-      //   chartInstance.destroy()
-      // }
-      this.renderChart()
-    },
-  },
-  methods: {
-    renderChart() {},
   },
 })
 </script>
