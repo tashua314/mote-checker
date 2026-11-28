@@ -89,6 +89,7 @@
     "**/defu": "6.1.7",
     "**/@nuxtjs/proxy/http-proxy-middleware": "2.0.11",
     "**/chokidar/braces": "3.0.3",
-    "**/micromatch/braces": "3.0.3"
+    "**/micromatch/braces": "3.0.3",
+    "**/serialize-javascript": "7.0.3"
   }
 }
