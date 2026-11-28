@@ -43,10 +43,13 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: Install dependencies 👨🏻‍💻
-        run: yarn
+        run: yarn install --frozen-lockfile
 
       - name: Run linter 👀
         run: yarn lint
+
+      - name: Install test browser
+        run: yarn playwright install --with-deps chromium
 
       - name: Run tests 🧪
         run: yarn test

@@ -2,7 +2,7 @@
   <v-container>
     <AnalysisInProgress v-if="loading" />
     <v-form v-else ref="form">
-      <v-card class="mx-auto mb-5" color="blue lighten-5">
+      <v-card class="mx-auto mb-5" color="blue-lighten-5">
         <v-card-title class="font-weight-bold">
           {{ $route.query.checkee }}さんのモテレベルをチェックしよう！
         </v-card-title>
@@ -19,11 +19,14 @@
             </v-col>
             <v-col cols="12">
               <v-slider
-                :value="getRating(categoryIndex, questionIndex)"
-                min="1"
-                max="5"
+                :model-value="getRating(categoryIndex, questionIndex)"
+                :min="1"
+                :max="5"
+                :step="1"
                 thumb-label="always"
-                @input="setRating(categoryIndex, questionIndex, $event)"
+                @update:model-value="
+                  setRating(categoryIndex, questionIndex, $event)
+                "
               ></v-slider>
             </v-col>
           </v-row>
@@ -35,12 +38,23 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from '@nuxtjs/composition-api'
+import { defineComponent } from 'vue'
 import { mapGetters, mapMutations } from 'vuex'
-import { Category } from '../types/survey'
+import type { Category } from '../types/survey'
 import AnalysisInProgress from '../components/AnalysisInProgress.vue'
 
 export default defineComponent({
+  setup() {
+    useHead({
+      title: 'モテチェッカー - チェックする',
+      meta: [
+        {
+          name: 'description',
+          content: 'モテチェッカーです。モテレベルをチェックしてみよう！',
+        },
+      ],
+    })
+  },
   name: 'Survey',
   components: {
     AnalysisInProgress,
@@ -51,21 +65,11 @@ export default defineComponent({
       loading: false,
     }
   },
-  head: {
-    title: 'モテチェッカー - チェックする',
-    meta: [
-      {
-        hid: 'description',
-        name: 'description',
-        content: 'モテチェッカーです。モテレベルをチェックしてみよう！',
-      },
-    ],
-  },
   mounted: function () {
     // deepコピー
     this.updateData = JSON.parse(JSON.stringify(this.categories))
-    this.updateChecker(this.$route.query.checker)
-    this.updateCheckee(this.$route.query.checkee)
+    this.updateChecker(String(this.$route.query.checker || ''))
+    this.updateCheckee(String(this.$route.query.checkee || ''))
   },
   computed: {
     ...mapGetters(['getCategories']),

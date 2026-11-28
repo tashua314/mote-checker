@@ -92,3 +92,7 @@ sw.*
 
 .memo
 .service_account.json
+
+.output/
+playwright-report/
+test-results/

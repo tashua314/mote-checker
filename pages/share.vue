@@ -2,7 +2,7 @@
   <v-container>
     <v-row>
       <v-col cols="12">
-        <v-card class="mx-auto mb-5" color="blue lighten-5">
+        <v-card class="mx-auto mb-5" color="blue-lighten-5">
           <v-card-title class="font-weight-bold">
             {{ checkee }}さんのモテレベルをチェック結果⭐
           </v-card-title>
@@ -44,12 +44,18 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from '@nuxtjs/composition-api'
+import { defineComponent } from 'vue'
 import { mapState } from 'vuex'
 import RadarChart from '../components/RadarChart.vue'
-import { Category } from '../types/survey'
+import type { Category } from '../types/survey'
 
 export default defineComponent({
+  setup() {
+    useHead({
+      title: 'モテチェッカー - 結果シェア',
+      meta: [{ name: 'description', content: 'モテチェックの結果をシェア🌟' }],
+    })
+  },
   components: {
     RadarChart,
   },
@@ -59,16 +65,6 @@ export default defineComponent({
       shareURL: '',
       labels: [],
     }
-  },
-  head: {
-    title: 'モテチェッカー - 結果シェア',
-    meta: [
-      {
-        hid: 'description',
-        name: 'description',
-        content: 'モテチェックの結果をシェア🌟',
-      },
-    ],
   },
   computed: {
     ...mapState(['categories']),
@@ -83,12 +79,19 @@ export default defineComponent({
       return this.$route.query.checkee as string
     },
     averageScores() {
-      return this.$route.query.scores
-        .split(',')
-        .map((score: string) => Number(score))
+      const scores = this.$route.query.scores
+      if (typeof scores !== 'string') return []
+      const values = scores.split(',').map(Number)
+      return values.length === this.categories.length &&
+        values.every(
+          (value) => Number.isFinite(value) && value >= 0 && value <= 5
+        )
+        ? values
+        : []
     },
     // 最大値の場合を100点として、モテレベルを算出
     totalScore() {
+      if (!this.averageScores.length) return 0
       const val =
         (100 * this.averageScores.reduce((a: number, b: number) => a + b)) /
         (this.averageScores.length * 5)

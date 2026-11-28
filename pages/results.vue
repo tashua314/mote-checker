@@ -1,13 +1,14 @@
 <template>
   <v-container>
+    <v-snackbar v-model="showCopyNotice">{{ copyNotice }}</v-snackbar>
     <v-row>
       <v-col cols="12">
-        <v-card class="mx-auto mb-5" color="blue lighten-5">
+        <v-card class="mx-auto mb-5" color="blue-lighten-5">
           <v-card-title class="font-weight-bold">
             モテレベルチェック結果⭐
           </v-card-title>
           <v-card-text>
-            <p class="headline mb-4">{{ checkee }}さんのチェック結果</p>
+            <p class="text-h5 mb-4">{{ checkee }}さんのチェック結果</p>
           </v-card-text>
         </v-card>
       </v-col>
@@ -51,31 +52,29 @@
 
 <script lang="ts">
 import { mapState } from 'vuex'
-import { defineComponent } from '@nuxtjs/composition-api'
+import { defineComponent } from 'vue'
 import RadarChart from '../components/RadarChart.vue'
-import { Category, Question } from '../types/survey'
+import type { Category, Question } from '../types/survey'
 
 export default defineComponent({
+  setup() {
+    useHead({
+      title: 'モテチェッカー - チェック結果',
+      meta: [{ name: 'description', content: 'モテチェックの結果です' }],
+    })
+  },
   components: {
     RadarChart,
   },
   data() {
     return {
+      showCopyNotice: false,
+      copyNotice: '',
       officialLineURL: 'https://bit.ly/3LrZHea',
       shareURL: '',
       averageScores: [],
       labels: [],
     }
-  },
-  head: {
-    title: 'モテチェッカー - チェック結果',
-    meta: [
-      {
-        hid: 'description',
-        name: 'description',
-        content: 'モテチェックの結果です',
-      },
-    ],
   },
   computed: {
     ...mapState({
@@ -133,51 +132,41 @@ export default defineComponent({
           0
         ) / category.questions.length
     )
-    this.shareURL = `${window.location.origin}/share?checkee=${
-      this.checkee
-    }&scores=${this.averageScores.join(',')}`
+    const query = new URLSearchParams({
+      checkee: this.checkee,
+      scores: this.averageScores.join(','),
+    })
+    this.shareURL = `${window.location.origin}/share?${query}`
     this.writeToSheet()
   },
   methods: {
-    copyShareURL() {
-      const message = `モテレベルチェックしてみました！😊\n${this.shareURL}`
-      navigator.clipboard.writeText(message).then(
-        () => {
-          // 成功した場合の処理
-          this.$toasted.success(
-            'リンクをコピーしました！<br>SNSで結果をシェアしちゃいましょう😊'
-          )
-        },
-        () => {
-          // 失敗した場合の処理
-          this.$toasted.error(
-            'リンクのコピーに失敗しました。<br>再度お試しください。'
-          )
-        }
-      )
+    async copyShareURL() {
+      try {
+        await navigator.clipboard.writeText(
+          `モテレベルチェックしてみました！😊\n${this.shareURL}`
+        )
+        this.copyNotice =
+          'リンクをコピーしました！SNSで結果をシェアしちゃいましょう😊'
+      } catch {
+        this.copyNotice = 'リンクのコピーに失敗しました。再度お試しください。'
+      }
+      this.showCopyNotice = true
     },
     async writeToSheet() {
-      const dateTime = new Date().toISOString()
-      const accessToken = 'sample token' // this.$auth.strategy.token.get()
-
-      const url = '/api/sheets'
-      // const url = `https://sheets.googleapis.com/v4/spreadsheets/${process.env.YOUR_SPREADSHEET_ID}/values/シート1!A:D:append?valueInputOption=RAW`
-      const requestBody = {
-        // averageScoresの配列を結合する
-        values: [dateTime, this.checker, this.checkee].concat(
-          this.averageScores
-        ),
-      }
-      const headers = {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      }
-
       try {
-        await this.$axios.$post(url, requestBody, { headers })
-      } catch (error) {
-        console.error('Failed to write to sheet:', error)
-        throw error
+        await $fetch('/api/sheets', {
+          method: 'POST',
+          body: {
+            values: [
+              new Date().toISOString(),
+              this.checker,
+              this.checkee,
+              ...this.averageScores,
+            ],
+          },
+        })
+      } catch {
+        console.error('チェック結果をシートに保存できませんでした。')
       }
     },
   },
