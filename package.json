@@ -30,7 +30,7 @@
     "rolldown": "~1.2.1"
   },
   "resolutions": {
-    "**/minimatch": "11.0.9",
+    "**/minimatch": "11.0.10",
     "**/tar": "8.0.4"
   }
 }
