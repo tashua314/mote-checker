@@ -30,7 +30,8 @@
     "rolldown": "~1.2.1"
   },
   "resolutions": {
-    "**/minimatch": "11.0.10",
-    "**/tar": "8.0.4"
+    "**/minimatch": "11.0.31",
+    "**/tar": "8.2.3",
+    "**/node-forge": "1.7.0"
   }
 }
